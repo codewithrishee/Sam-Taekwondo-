@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAM Taekwondo Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #D62B2B;
+    --red-dark: #9B1C1C;
+    --red-glow: rgba(214,43,43,0.25);
+    --black: #0A0A0A;
+    --charcoal: #141414;
+    --dark: #1A1A1A;
+    --grey: #2C2C2C;
+    --light-grey: #888;
+    --white: #F5F0E8;
+    --cream: #E8E0D0;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #bbb;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* HAMBURGER BUTTON */
+  .menu-toggle {
+    display: none;
+    width: 45px;
+    height: 45px;
+    background: var(--red);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+  }
+
+  .menu-toggle span {
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: 0.3s ease;
+  }
+
+  .menu-toggle span:nth-child(1) { top: 15px; }
+  .menu-toggle span:nth-child(2) { top: 21px; }
+  .menu-toggle span:nth-child(3) { top: 27px; }
+
+  /* HAMBURGER ACTIVE ANIMATION */
+  .menu-toggle.active span:nth-child(1) { transform: translateX(-50%) rotate(45deg); top: 21px; }
+  .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  .menu-toggle.active span:nth-child(3) { transform: translateX(-50%) rotate(-45deg); top: 21px; }
+
+  /* OFFCANVAS BLUR BACKDROP overlay */
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .nav-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 5%;
+    padding-top: 110px;
+    position: relative;
+    overflow: hidden;
+    gap: 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(214,43,43,0.08) 0%, transparent 70%),
+      repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 40px,
+        rgba(214,43,43,0.02) 40px,
+        rgba(214,43,43,0.02) 41px
+      );
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 6vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: 4px;
+    color: var(--white);
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero-title .accent { color: var(--red); display: block; }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--light-grey);
+    max-width: 440px;
+    font-weight: 400;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem 2.2rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,240,232,0.3);
+    padding: 0.9rem 2.2rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    letter-spacing: 2px;
+    color: var(--red);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light-grey);
+    font-weight: 600;
+    margin-top: 0.2rem;
+    display: block;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-circle {
+    width: min(420px, 42vw);
+    height: min(420px, 42vw);
+    border-radius: 50%;
+    border: 1px solid rgba(214,43,43,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 1px solid rgba(214,43,43,0.08);
+  }
+
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(214,43,43,0.15);
+  }
+
+  .tkd-icon {
+    font-size: clamp(5rem, 10vw, 10rem);
+    filter: drop-shadow(0 0 30px rgba(214,43,43,0.4));
+    animation: float 4s ease-in-out infinite;
+    user-select: none;
+  }
+
+  .hero-tag {
+    position: absolute;
+    background: var(--charcoal);
+    border: 1px solid rgba(214,43,43,0.3);
+    border-radius: 2px;
+    padding: 0.5rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-tag-1 { top: 15%; right: -5%; color: var(--red); }
+  .hero-tag-2 { bottom: 20%; left: -5%; color: var(--cream); }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--red);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    padding: 0 2.5rem;
+    color: rgba(245,240,232,0.9);
+  }
+
+  .marquee-item .dot { color: rgba(245,240,232,0.4); margin-right: 2.5rem; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 6rem 5%; }
+
+  .sec-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    letter-spacing: 3px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+
+  .sec-desc {
+    font-size: 1rem;
+    color: var(--light-grey);
+    max-width: 520px;
+    line-height: 1.75;
+  }
+
+  .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--red);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── PROGRAMS ─── */
+  #programs { background: var(--charcoal); }
+
+  .programs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .program-card {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .program-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .program-card:hover { background: var(--grey); }
+  .program-card:hover::before { transform: scaleX(1); }
+
+  .program-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+    filter: grayscale(0.3);
+  }
+
+  .program-age {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.4rem;
+  }
+
+  .program-name {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+    color: var(--white);
+  }
+
+  .program-desc {
+    font-size: 0.9rem;
+    color: var(--light-grey);
+    line-height: 1.65;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--black);
+  }
+
+  .about-visual { position: relative; }
+
+  .about-big-num {
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 14vw, 14rem);
+    line-height: 1;
+    letter-spacing: 4px;
+    color: var(--charcoal);
+    position: absolute;
+    top: -2rem;
+    left: -1rem;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .about-card {
+    background: var(--charcoal);
+    border: 1px solid var(--grey);
+    border-left: 3px solid var(--red);
+    padding: 2rem 2rem;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+    margin-top: 6rem;
+  }
+
+  .about-quote {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .about-author {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .about-list { list-style: none; margin-top: 2rem; }
+
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--grey);
+    font-size: 0.95rem;
+    color: var(--cream);
+  }
+
+  .about-list li:last-child { border-bottom: none; }
+
+  .check {
+    width: 20px;
+    height: 20px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    margin-top: 2px;
+  }
+
+  /* ─── SCHEDULE ─── */
+  #schedule { background: var(--charcoal); }
+
+  .schedule-header { margin-bottom: 3rem; }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--grey);
+  }
+
+  .schedule-col { background: var(--dark); overflow: hidden; }
+
+  .schedule-day {
+    background: var(--red);
+    padding: 0.7rem 1rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  .schedule-slots { padding: 1rem; }
+
+  .slot {
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 0.5rem;
+    background: var(--charcoal);
+    border-radius: 2px;
+    border-left: 2px solid transparent;
+  }
+
+  .slot.beginner { border-color: #4A9EFF; }
+  .slot.advanced { border-color: var(--red); }
+  .slot.kids { border-color: #4ADE80; }
+
+  .slot-time {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--light-grey);
+    margin-bottom: 0.1rem;
+  }
+
+  .slot-class { font-size: 0.8rem; font-weight: 600; color: var(--cream); }
+
+  .schedule-legend { display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--light-grey);
+  }
+
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--black); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testi-card {
+    background: var(--charcoal);
+    border: 1px solid var(--grey);
+    padding: 2rem;
+    border-radius: 2px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .testi-card:hover { border-color: rgba(214,43,43,0.3); }
+  .testi-stars { color: var(--red); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .testi-text { font-size: 0.95rem; line-height: 1.75; color: var(--cream); font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 700; font-size: 0.9rem; color: var(--white); display: block; }
+  .testi-role { font-size: 0.75rem; color: var(--light-grey); letter-spacing: 1px; }
+
+  /* ─── CTA / JOIN ─── */
+  #join {
+    background: var(--red);
+    text-align: center;
+    padding: 6rem 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #join::before {
+    content: 'SAM';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 25vw;
+    color: rgba(0,0,0,0.08);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: 10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .join-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 1rem;
+  }
+
+  .join-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 6rem);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .join-sub {
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.8);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .btn-white {
+    background: var(--white);
+    color: var(--red);
+    border: none;
+    padding: 1rem 2.8rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
+
+  /* ─── MAP SECTION ─── */
+  .map-section {
+    padding: 120px 5%;
+    background: linear-gradient(rgba(10,10,10,0.92),rgba(10,10,10,0.92)), url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1600&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-section::before {
+    content: 'LOCATION';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 12vw;
+    font-family: var(--font-display);
+    color: rgba(255,255,255,0.03);
+    letter-spacing: 10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .map-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .map-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5rem);
+    letter-spacing: 3px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .map-content h2 span { color: var(--red); }
+  .map-content p { color: var(--light-grey); line-height: 1.9; margin-bottom: 30px; max-width: 450px; }
+
+  .location-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(214,43,43,0.25);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 16px;
+  }
+
+  .location-item { display: flex; gap: 15px; margin-bottom: 20px; }
+  .location-item:last-child { margin-bottom: 0; }
+
+  .location-icon {
+    width: 50px; height: 50px;
+    background: var(--red);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+
+  .location-text h4 { color: var(--white); margin-bottom: 5px; font-size: 18px; }
+  .location-text p { margin: 0; font-size: 14px; }
+
+  .map-box {
+    overflow: hidden;
+    border-radius: 24px;
+    border: 2px solid rgba(214,43,43,0.2);
+    box-shadow: 0 0 40px rgba(214,43,43,0.12), 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .map-box iframe {
+    width: 100%; height: 500px;
+    display: block;
+    filter: grayscale(0.2) contrast(1.1);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 5rem 5% 3rem;
+    border-top: 1px solid var(--grey);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    text-align: left; /* Left alignment by default */
+  }
+
+  .footer-logo { font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 3px; color: var(--white); margin-bottom: 0.5rem; }
+  .footer-logo span { color: var(--red); }
+  .footer-tagline { font-size: 0.85rem; color: var(--light-grey); letter-spacing: 1px; max-width: 280px; line-height: 1.65; }
+  .footer-heading { font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 1.2rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { text-decoration: none; color: var(--light-grey); font-size: 0.9rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-contact-item { display: flex; gap: 0.8rem; font-size: 0.88rem; color: var(--light-grey); margin-bottom: 0.8rem; }
+  .footer-contact-item strong { color: var(--cream); }
+
+  .footer-bottom {
+    background: var(--black);
+    border-top: 1px solid var(--grey);
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy { font-size: 0.78rem; color: var(--light-grey); letter-spacing: 1px; }
+  .footer-copy span { color: var(--red); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── ANIMATION KEYFRAMES ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+
+  /* ==========================================================================
+     COMPLETE RESPONSIVE MEDIA QUERIES (BREAKPOINTS OPTIMIZED)
+     ========================================================================== */
+
+  @media (max-width: 991px) {
+    /* OFFCANVAS NAVBAR FOR MOBILE */
+    .menu-toggle { display: block; }
+
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 290px; height: 100vh;
+      background: #111;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 110px 35px;
+      gap: 25px;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+
+    .nav-links.active { right: 0; }
+    .nav-links li { width: 100%; }
+    .nav-links a { font-size: 14px; width: 100%; display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .nav-cta { display: inline-block; margin-top: 10px; text-align: center; }
+
+    /* HERO RESPONSIVE */
+    #hero { grid-template-columns: 1fr; text-align: center; padding-top: 150px; gap: 4rem; padding-bottom: 4rem; }
+    .hero-content { display: flex; flex-direction: column; align-items: center; }
+    .hero-sub { max-width: 100%; }
+    .hero-btns { flex-direction: column; width: 100%; max-width: 320px; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+    .hero-stats { justify-content: center; flex-wrap: wrap; gap: 2rem; }
+    .hero-circle { width: 300px; height: 300px; margin: 0 auto; }
+    .hero-tag-1 { right: 0; } .hero-tag-2 { left: 0; }
+
+    /* LAYOUTS */
+    .programs-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    #about { grid-template-columns: 1fr; gap: 4rem; }
+    .about-card { margin-top: 4rem; }
+    .schedule-grid { grid-template-columns: 1fr; gap: 20px; background: none; }
+    .schedule-day { border-radius: 4px 4px 0 0; }
+    .schedule-slots { background: var(--dark); border-radius: 0 0 4px 4px; }
+    .testi-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .map-wrapper { grid-template-columns: 1fr; gap: 30px; }
+    .map-content { text-align: left; } /* Ensuring your content details remain neat */
+
+    /* FOOTER MOBILE (Left Aligned as requested!) */
+    footer { grid-template-columns: 1fr; gap: 2.5rem; text-align: left; }
+    .footer-tagline { max-width: 100%; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; }
+  }
+
+  @media (max-width: 650px) {
+    .programs-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 576px) {
+    section { padding: 4.5rem 4%; }
+    .hero-title { font-size: 3rem; }
+    .sec-title { font-size: 2.4rem; }
+    .join-title { font-size: 2.6rem; }
+    .hero-circle { width: 230px; height: 230px; }
+    .tkd-icon { font-size: 4.5rem; }
+    .program-card, .about-card, .testi-card { padding: 2rem 1.5rem; }
+    .map-section { padding: 80px 4%; }
+    .map-box iframe { height: 320px; }
+    .location-card { padding: 18px; }
+  }
+
+  /* logo */
+  .nav-logo img{
+    width:60px;
+    height:auto;
+    display:block;
+    object-fit:contain;
+}
+@media(max-width:576px){
+
+    .nav-logo img{
+        width:60px;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<nav>
+    <!-- <span class="nav-logo">
+    <img src="/WhatsApp Image 2026-05-20 at 4.23.12 PM.jpeg" alt="Logo">
+</span> -->
+    <a href="#hero">
+      <div class="nav-logo">
+        S<span>A</span>M
+    </div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#join" class="nav-cta">Join Now</a></li>
+    </ul>
+</nav>
+
+<<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      Est. 2009 • Delhi's Finest
+    </div>
+    <h1 class="hero-title">
+      BUILD YOUR
+      <span class="accent">WARRIOR</span>
+      MINDSET
+    </h1>
+    <p class="hero-sub">
+      Delhi’s most trusted Taekwondo academy —
+      providing world-class martial arts training
+      for kids, teens, and adults.
+    </p>
+    <div class="hero-btns">
+      <a href="#join" class="btn-primary">
+        Free Trial Class
+      </a>
+      <a href="#programs" class="btn-outline">
+        View Programs
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">15+</span>
+        <span class="hero-stat-label">
+          Years Legacy
+        </span>
+      </div>
+      <div>
+        <span class="hero-stat-num">1200+</span>
+        <span class="hero-stat-label">
+          Students Trained
+        </span>
+      </div>
+      <div>
+        <span class="hero-stat-num">48</span>
+        <span class="hero-stat-label">
+          National Medals
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">
+      <div class="tkd-icon">🥋</div>
+    </div>
+    <div class="hero-tag hero-tag-1">
+      Black Belt Academy
+    </div>
+    <div class="hero-tag hero-tag-2">
+      WTF Certified
+    </div>
+  </div>
+</section>
+
+
+<!--marquee-->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot">✦</span> DISCIPLINE</span>
+    <span class="marquee-item"><span class="dot">✦</span> STRENGTH</span>
+    <span class="marquee-item"><span class="dot">✦</span> RESPECT</span>
+    <span class="marquee-item"><span class="dot">✦</span> FOCUS</span>
+    <span class="marquee-item"><span class="dot">✦</span> EXCELLENCE</span>
+    <span class="marquee-item"><span class="dot">✦</span> TAEKWONDO</span>
+    <span class="marquee-item"><span class="dot">✦</span> DISCIPLINE</span>
+    <span class="marquee-item"><span class="dot">✦</span> STRENGTH</span>
+    <span class="marquee-item"><span class="dot">✦</span> RESPECT</span>
+    <span class="marquee-item"><span class="dot">✦</span> FOCUS</span>
+    <span class="marquee-item"><span class="dot">✦</span> EXCELLENCE</span>
+    <span class="marquee-item"><span class="dot">✦</span> TAEKWONDO</span>
+  </div>
+</div>
+
+
+<!--programme-->
+<section id="programs">
+  <div class="programs-header reveal">
+    <div>
+      <div class="sec-label">
+        What We Offer
+      </div>
+      <h2 class="sec-title">
+        OUR PROGRAMS
+      </h2>
+      <div class="divider"></div>
+    </div>
+    <p class="sec-desc" style="max-width: 340px;">
+      Professional Taekwondo programs designed for every age and skill level.
+    </p>
+  </div>
+  <div class="programs-grid reveal">
+    <!-- CARD -->
+    <div class="program-card">
+      <span class="program-icon">🦋</span>
+      <div class="program-age">
+        Ages 4–10
+      </div>
+      <h3 class="program-name">
+        TINY TIGERS
+      </h3>
+      <p class="program-desc">
+        Beginner-friendly classes focused on confidence,
+        discipline, balance, and basic Taekwondo techniques
+        through fun training activities.
+      </p>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="program-card">
+      <span class="program-icon">🔥</span>
+      <div class="program-age">
+        Ages 11–17
+      </div>
+      <h3 class="program-name">
+        JUNIOR WARRIORS
+      </h3>
+      <p class="program-desc">
+        Advanced youth training focused on sparring,
+        poomsae, tournament preparation, and belt progression.
+      </p>
+    </div>
+
+    <!-- CARD -->
+    <div class="program-card">
+      <span class="program-icon">⚡</span>
+      <div class="program-age">
+        Ages 18+
+      </div>
+      <h3 class="program-name">
+        ELITE ADULTS
+      </h3>
+      <p class="program-desc">
+        High-intensity adult Taekwondo sessions covering
+        fitness, self-defense, advanced kicks,
+        and black belt training.
+      </p>
+    </div>
+
+    <!-- CARD -->
+    <div class="program-card">
+      <span class="program-icon">🏆</span>
+      <div class="program-age">
+        Selected Students
+      </div>
+      <h3 class="program-name">
+        CHAMPIONS BATCH
+      </h3>
+      <p class="program-desc">
+        Professional competition training with personalized
+        coaching, performance analysis,
+        and national tournament preparation.
+      </p>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="program-card">
+      <span class="program-icon">👩</span>
+      <div class="program-age">
+        Women Only
+      </div>
+      <h3 class="program-name">
+        WOMEN'S BATCH
+      </h3>
+      <p class="program-desc">
+        Special self-defense and fitness programs
+        designed to build confidence, strength,
+        and mental resilience for women.
+      </p>
+    </div>
+
+    <!-- CARD -->
+    <div class="program-card">
+      <span class="program-icon">🎯</span>
+      <div class="program-age">
+        All Ages
+      </div>
+      <h3 class="program-name">
+        SELF DEFENSE
+      </h3>
+      <p class="program-desc">
+        Learn practical real-world self-defense techniques
+        to improve awareness, safety,
+        and personal protection skills.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!--why us-->
+<section id="about">
+
+  <!-- LEFT SIDE -->
+
+  <div class="about-visual reveal">
+
+    <div class="about-big-num">
+      15
+    </div>
+
+    <div class="about-card">
+
+      <p class="about-quote">
+        “Taekwondo is not just about kicks and punches —
+        it builds discipline, confidence, respect,
+        and a champion mindset.”
+      </p>
+
+      <span class="about-author">
+        — SAM Taekwondo Academy
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <div class="reveal">
+
+    <div class="sec-label">
+      Our Story
+    </div>
+
+    <h2 class="sec-title">
+      WHY SAM ACADEMY?
+    </h2>
+
+    <div class="divider"></div>
+
+    <p class="sec-desc">
+      Founded in 2009, SAM Academy was created with a vision
+      to provide world-class Taekwondo training in Delhi.
+      Today, more than 1200 students are part of our journey,
+      learning discipline, confidence, and self-defense.
+    </p>
+
+    <ul class="about-list">
+
+      <li>
+        <span class="check">✓</span>
+
+        <span>
+          Certified World Taekwondo Federation (WTF)
+          instructors with years of professional experience.
+        </span>
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+
+        <span>
+          Spacious and fully air-conditioned training hall
+          with professional safety equipment.
+        </span>
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+
+        <span>
+          National and international level medal-winning
+          students trained by expert coaches.
+        </span>
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+
+        <span>
+          Structured belt grading system with regular
+          evaluations and tournament preparation.
+        </span>
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+
+        <span>
+          Focus on discipline, fitness, self-defense,
+          leadership, and overall personality development.
+        </span>
+      </li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+<!--weekly -->
+<section id="schedule">
+  <div class="schedule-header reveal">
+    <div class="sec-label">Training Schedule</div>
+    <h2 class="sec-title">WEEKLY TIMETABLE</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">Flexible batch timings — choose the schedule that works best for your convenience..</p>
+  </div>
+
+  <div class="schedule-grid reveal">
+    <div class="schedule-col">
+      <div class="schedule-day">MON</div>
+      <div class="schedule-slots">
+        <div class="slot kids">
+          <div class="slot-time">06:30 AM</div>
+          <div class="slot-class">Tiny Tigers</div>
+        </div>
+        <div class="slot beginner">
+          <div class="slot-time">05:00 PM</div>
+          <div class="slot-class">Beginners</div>
+        </div>
+        <div class="slot advanced">
+          <div class="slot-time">07:00 PM</div>
+          <div class="slot-class">Elite Adults</div>
+        </div>
+      </div>
+    </div>
+    <div class="schedule-col">
+      <div class="schedule-day">TUE</div>
+      <div class="schedule-slots">
+        <div class="slot advanced">
+          <div class="slot-time">06:30 AM</div>
+          <div class="slot-class">Champions</div>
+        </div>
+        <div class="slot kids">
+          <div class="slot-time">04:30 PM</div>
+          <div class="slot-class">Junior Warriors</div>
+        </div>
+        <div class="slot beginner">
+          <div class="slot-time">06:30 PM</div>
+          <div class="slot-class">Women's Batch</div>
+        </div>
+      </div>
+    </div>
+    <div class="schedule-col">
+      <div class="schedule-day">WED</div>
+      <div class="schedule-slots">
+        <div class="slot kids">
+          <div class="slot-time">06:30 AM</div>
+          <div class="slot-class">Tiny Tigers</div>
+        </div>
+        <div class="slot advanced">
+          <div class="slot-time">05:30 PM</div>
+          <div class="slot-class">Self Defense</div>
+        </div>
+        <div class="slot advanced">
+          <div class="slot-time">07:00 PM</div>
+          <div class="slot-class">Elite Adults</div>
+        </div>
+      </div>
+    </div>
+    <div class="schedule-col">
+      <div class="schedule-day">THU</div>
+      <div class="schedule-slots">
+        <div class="slot advanced">
+          <div class="slot-time">06:30 AM</div>
+          <div class="slot-class">Champions</div>
+        </div>
+        <div class="slot kids">
+          <div class="slot-time">04:30 PM</div>
+          <div class="slot-class">Junior Warriors</div>
+        </div>
+        <div class="slot beginner">
+          <div class="slot-time">06:30 PM</div>
+          <div class="slot-class">Beginners</div>
+        </div>
+      </div>
+    </div>
+    <div class="schedule-col">
+      <div class="schedule-day">SAT</div>
+      <div class="schedule-slots">
+        <div class="slot kids">
+          <div class="slot-time">08:00 AM</div>
+          <div class="slot-class">Tiny Tigers</div>
+        </div>
+        <div class="slot advanced">
+          <div class="slot-time">09:30 AM</div>
+          <div class="slot-class">Open Sparring</div>
+        </div>
+        <div class="slot beginner">
+          <div class="slot-time">11:00 AM</div>
+          <div class="slot-class">Women's Batch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="schedule-legend reveal">
+    <div class="legend-item"><div class="legend-dot" style="background:#4ADE80"></div> Kids & Juniors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4A9EFF"></div> Beginners</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> Advanced / Elite</div>
+  </div>
+</section>
+
+
+<!--testimonials-->
+<section id="testimonials">
+
+  <div class="reveal" style="text-align:center; margin-bottom:0.5rem;">
+
+    <div class="sec-label" style="display:inline-block;">
+      Student Stories
+    </div>
+
+  </div>
+
+  <h2 class="sec-title reveal" style="text-align:center;">
+    WHAT THEY SAY
+  </h2>
+
+  <div class="testi-grid reveal">
+
+    <!-- TESTIMONIAL -->
+
+    <div class="testi-card">
+
+      <div class="testi-stars">
+        ★★★★★
+      </div>
+
+      <p class="testi-text">
+        “My son’s confidence has completely transformed.
+        Within two years, he progressed from a white belt
+        to becoming a district champion.
+        Joining SAM Academy was the best decision.”
+      </p>
+
+      <div class="testi-author">
+
+        <div class="testi-avatar">
+          RK
+        </div>
+
+        <div>
+
+          <span class="testi-name">
+            Rakesh Kumar
+          </span>
+
+          <span class="testi-role">
+            Parent · Rohini, Delhi
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TESTIMONIAL -->
+
+    <div class="testi-card">
+
+      <div class="testi-stars">
+        ★★★★★
+      </div>
+
+      <p class="testi-text">
+        “The women’s batch taught me more than self-defense —
+        it gave me confidence and a stronger mindset.
+        The coaching environment is truly motivating
+        and empowering.”
+      </p>
+
+      <div class="testi-author">
+
+        <div class="testi-avatar">
+          AP
+        </div>
+
+        <div>
+
+          <span class="testi-name">
+            Ananya Pillai
+          </span>
+
+          <span class="testi-role">
+            Student · Dwarka, Delhi
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TESTIMONIAL -->
+
+    <div class="testi-card">
+
+      <div class="testi-stars">
+        ★★★★★
+      </div>
+
+      <p class="testi-text">
+        “I joined at the age of 35 and felt nervous at first,
+        but the Elite Adults batch created a welcoming
+        and supportive environment.
+        It improved both my fitness and discipline.”
+      </p>
+
+      <div class="testi-author">
+
+        <div class="testi-avatar">
+          VG
+        </div>
+
+        <div>
+
+          <span class="testi-name">
+            Vikram Gupta
+          </span>
+
+          <span class="testi-role">
+            Adult Student · Janakpuri
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="join">
+
+  <div class="join-label">
+    Ready to Begin?
+  </div>
+
+  <h2 class="join-title">
+    START YOUR <br>
+    JOURNEY TODAY
+  </h2>
+
+  <p class="join-sub">
+    Your first class is completely free.
+    No commitment required — just take the first step
+    and begin your Taekwondo journey with us.
+  </p>
+
+  <a href="#" class="btn-white">
+    Book Free Trial Class
+  </a>
+
+  <p style="
+      margin-top:1.2rem;
+      font-size:0.8rem;
+      color:rgba(245,240,232,0.6);
+      letter-spacing:1px;
+  ">
+
+      📞 Your Contact Number <br><br>
+      📍 Your Academy Address
+
+  </p>
+
+</section>
+
+
+<section class="map-section">
+    <div class="map-wrapper">
+        <div class="map-content">
+            <div class="sec-label">Visit Our Academy</div>
+            <h2>FIND <span>US</span></h2>
+            <p>Professional Taekwondo academy with modern training facilities,
+expert coaches, and a championship-level learning environment..</p>
+            <div class="location-card">
+                <div class="location-item">
+                    <div class="location-icon">📍</div>
+                    <div class="location-text">
+                        <h4>Location</h4>
+                        <p>Sector 12, Dwarka, New Delhi - 110075</p>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">📞</div>
+                    <div class="location-text">
+                        <h4>Call Us</h4>
+                        <p>+91 99112 34567</p>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">🕐</div>
+                    <div class="location-text">
+                        <h4>Opening Hours</h4>
+                        <p>Mon - Sat : 6 AM to 9 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="map-box">
+            <iframe 
+                src="https://maps.google.com/maps?q=Sector%2012,%20Dwarka,%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">S<span>A</span>M</div>
+    <p class="footer-tagline">Delhi's premier Taekwondo academy — forging discipline, strength, and champions since 2009.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Quick Links</div>
+    <ul class="footer-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#join">Free Trial</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Contact</div>
+    <div class="footer-contact-item"><strong>📞</strong> +91 99112 34567</div>
+    <div class="footer-contact-item"><strong>📧</strong> info@samtkd.com</div>
+    <div class="footer-contact-item"><strong>📍</strong> Sector 12, Dwarka, New Delhi – 110075</div>
+    <div class="footer-contact-item"><strong>🕐</strong> Mon–Sat: 6 AM – 9 PM</div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 SAM Taekwondo Academy. All rights reserved.</span>
+  <span class="footer-copy">WTF Certified · ISO Recognized</span>
+</div>
+
+<script>
+  // Intersection Observer for Reveal Elements
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth Scroll Trigger
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        
+        // Mobile layout close controls
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        navOverlay.classList.remove('active');
+        
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Premium Offcanvas Nav Controls
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+
+  function toggleMenu() {
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+    navOverlay.classList.toggle('active');
+  }
+
+  menuToggle.addEventListener('click', toggleMenu);
+  navOverlay.addEventListener('click', toggleMenu);
+</script>
+</body>
+</html>
